@@ -111,7 +111,7 @@ loess2d <- function() {
     loess_fit <- loess(y ~ x, data = mat, span = 0.05)
     loess_fit2 <- loess(x ~ y, data = mat, span = 0.05)
     measure <- max(1 - var(residuals(loess_fit), na.rm = T) / var(mat$y, na.rm = T),
-                   1 - var(residuals(loess_fit2), na.rm = T) / var(mat$y, na.rm = T)
+                   1 - var(residuals(loess_fit2), na.rm = T) / var(mat$x, na.rm = T)
     )
     return(measure)
   }
